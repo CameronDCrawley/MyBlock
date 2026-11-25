@@ -13,31 +13,30 @@
         <main class="max-w-4xl mx-auto px-4 grid gap-32 md:grid-cols-2">
 
     <section class="w-full md:w-120 py-20 min-h- [420px]">
-     <h1 class="text-2xl font-bold text-center my-6"> <span class="fa fa-sign-in"></span>Volunteer Login </h1>
+     <h1 class="text-2xl font-bold text-center my-6"> <span class="fa fa-sign-in"></span> Login </h1>
 
     <!-- LOGIN FORM -->
-     <div class="text-2xl font-bold text-center">
+     <div class="flex gap-1 rounded-xl p-1" role="group">
+        <a href="/login?role=volunteer" class="flex-1 rounded-lg py-3 text-center font-bold"> Volunteer</a>
+         <a href="/login?role=organization" class="flex-1 rounded-lg py-3 text-center font-bold"> Organization</a>
+     </div>
+
+     <h2 class="text-2xl font-bold">
+        <%= role === 'organization' ? 'Organization Login' : 'Volunteer Login' %>
+     </h2>
+     <p class="text-slate-600">
+                <%= role === 'organization' ? 'Post events and see who's coming' : 'Find shifts near you and track your sign-ups.' %>
+
+     </p>
+
     <form action="/login" method="post" id="loginForm" class="space-y-5">
-        <fieldset class="flex gap-1 rounded-xl bg-slate-100 p-1">
-            <span>Logging in as </span>
-            <label class="flex-1">
-                <input type="radio" name="role" value="volunteer">
-                <%= role === 'volunteer' ? 'checked' : '' %>>
-                <span class="block cursor-pointer rounded-lg py-3 text-center font-bold text-slate-600 peer-checked:bg-white peer-checked:text-[#1F4E79] PEER-CHECKED:SHADOW peer-focus-visible:ring-2 peer-focus-visible:ring-[#1F4E79]">
-                    Volunteer
-                        </span>
-            </label>
-            <label class="flex-1">
-                <input type="radio" name="role" value="volunteer">
-                <%= role === 'organization' ? 'checked' : '' %>>
-                <span class="block cursor-pointer rounded-lg py-3 text-center font-bold text-slate-600 peer-checked:bg-white peer-checked:text-[#1F4E79] PEER-CHECKED:SHADOW peer-focus-visible:ring-2 peer-focus-visible:ring-[#1F4E79]">
-                    Organization
-                </span>
-        </fieldset>
+            <input type="hidden" value="<%= role %>">
 
-        <h2 class="text-2xl fon-bold">Volunteer Login</h2>
-
-        <% if (message.length > 0) { %>
+ <button type="submit" class="w-full rounded-lg py-3 font-bold text-white
+ <%= role === 'organization' ? 'bg-[#A8441C]': 'bg-[#1F4E79]'%>">
+ <%= role === 'organization' ? 'Login as an organization': 'Login as an volunteer'</button>
+    </form>
+        <!-- <% if (message.length > 0) { %>
             <div class="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-red-700"><%= message %></div>
             <% } %>
 
@@ -49,10 +48,9 @@
         <div>
             <label for="password" class="block font-semibold mb-1">Password</label>
             <input type="password" name="password" required class="w-full rounded-lg border px-3 py-3">
-        </div>
+        </div> -->
 
-        <button type="submit" class=" btn btn-warning btn-lg rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700">Login</button>
-    </form>
+       
 </section>
 </div>
 </div>
@@ -67,18 +65,5 @@
 
 </div>
 </div>
-<script>
-    const form = document.getElementById('loginForm')
-    const title = document.getElementById('loginTitle')
-    const button = document.getElementById('loginButton')
-
-    function updateLogin(){
-        const role = form.querySelector('input[name = role]: checked').value 
-        const isOrg = role === 'organization'
-        title.textContent = isOrg ? 'Organization Login' : 'Volunteer Login'
-    }
-    form.addEventListener('change',updateLogin)
-    updateLogin()
-</script>
 </body>
 </html>
