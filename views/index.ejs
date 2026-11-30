@@ -5,15 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- <link rel="stylesheet" href="/style.css"> -->
   <link rel="stylesheet" href="/map.css">
-  <script src="https://cdn.tailwindcss.com"></script>
+    <%- include('partials/head') %>
   <title>MyBlock Main Feed</title>
 </head>
-<body>
-   <a href="/portal"  class="inline-block rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue700">
-    Profile
-  </a>
-<h1 class="text-2xl font-bold text-center my-6"> Find Events By You:  </h1> 
-
+<body class="bg-sky ">
+    <img src="/hand2.jpg" alt="" class="watercolor">
+    <%- include('partials/nav', {active:'index'}) %>
+    <main class="container py-10 space-y-8">
+      <div class="max-w-2xl space-y-3">
+        <h1 class="page-title"> Many hands make a neighborhood</h1>
+        <p class="page-sub">Find a way to help</p>
+     
+  </div>
+  
 <form action="/" method="get" class="mx-w-md mx-auto my-4 flex gap-2 px-4">
   <input type="text" name="zip" value="<%= zip %>" placeholder="Enter ZIP"
   maxlength="5" title="5-digit Zip code" class="flex-1 rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -53,7 +57,7 @@
           <%= e.date.toDateString() %><% if (e.startTime) { %> . <%= e.startTime %>-<%= e.endTime %><%} %>
         </p>
         <h3 class="font-bold text-lg"><%=e.title %></h3>
-        <p class="text-sm"> <%= e.placeId ? e.placeId.name : '' %> . <%= e.placeId ? e.placeId.address: '' %></p>
+        <p class="text-sm"> <%= e.placeId ? e.placeId.name : '' %> . <%= e.placeId ? e.placeId.address + ',' + e.placeId.zip : '' %></p>
         <p class="my-2"> <%= e.description %></p>
         <p class="text-sm"><%= spotsLeft %> of <%= e.spots %> spots left</p>
         <div class="flex gap-3 mt-2">
@@ -86,6 +90,10 @@
 
   
 </section>
+
+    </main>
+
+
 
   <!-- loop through events database -->
     <!-- <form action="/login" method="POST" class="w-full max-w-sm bg-white p-8 rounded x1 shadow-lg space-y-4"> -->

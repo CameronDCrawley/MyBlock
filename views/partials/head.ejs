@@ -1,0 +1,45 @@
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+          extend:{
+            colors:{
+              sky: '#F2F6FA', // volunteer + feed background
+              peach:'#FBF3EC', // organization background
+              navy: '#1F4E79', // headings, main buttons 
+              rust: '#A8441C', //organization buttons
+              ink: '#1B2B3A' , // BODY text
+              muted:'#4A5A61', // SECONDARY TEXT
+              line: '#DCE4EC', // card borders
+            },
+          }
+          
+
+    }
+  }
+</script>
+
+<style type="text/tailwindcss">
+
+body {@apply font-sans text-ink min-h-screen}
+ /* .page {@apply relative isolate overflow-x-hidden min-h-screen} */ 
+.watercolor {@apply pointer-events-none absolute -right-20 -top-10 -z-10 w-[760px] max-w-none opacity-20}
+.contain{@apply max-w-6xl mx-auto px-6}
+.page-title {@apply text-3xl font-bold tracking-tight text-navy text-left}
+.page-sub {@apply text-xl text-muted text-left}
+
+
+.card {@apply bg-white border border-line rounded-2xl p-6 shadow-sm}
+.btn {@apply inline-block rounded-lg bg-navy px-4 py-3 font-bold text-white hover:opacity-90}
+.btn-org {@apply inline-block rounded-lg bg-rust px-4 py-3 font-bold text-white hover:opacity-90}
+.btn-ghost {@apply inline-block rounded-lg border border-line bg-white  px-4 py-3 font-semibold text-ink hover:bg-sky}
+.btn-danger{@apply font-semibold text-red-700 hover:underline}
+.label {@apply block text-sm font-semibold mb-1}
+.input {@apply w-full rounded-lg border border-slate-300 bg-white px-3 py-3 focus:outline-none focus:ring-2 focus:ring-navy}
+.tag {@apply inline-block rounded rounded-full bg-[#E3ECF6] px-3 py-1 text-sm font-semibold text-navy}
+.success {@apply rounded-lg border border-green-300 bg-green-50 px-4 py-3 font-semibold text-green-800}
+.error {@apply rounded-lg border border-red-300 bg-red-50 px-4 py-3 font-semibold text-red-700}
+
+            </style>

@@ -255,6 +255,7 @@ app.post('/events/:id/cancel',isLoggedIn,requireRole('volunteer'),async(req,res)
                 req.user.interests = toList(req.body.interests)
                 req.user.skills = toList(req.body.skills)
                 req.user.description = req.body.description
+                req.user.zip = req.body.zip
                 await req.user.save()
                 req.flash('feedMessage', 'Profile saved')
             
@@ -263,8 +264,21 @@ app.post('/events/:id/cancel',isLoggedIn,requireRole('volunteer'),async(req,res)
 
         app.get('/volunteer',isLoggedIn, requireRole('volunteer'),async(req, res)=> {
     const myShifts= await Event.find({signups:req.user._id}).sort({date:1}).populate('placeId')
+    const today = new Date(); today.setHours(0,0,0,0)
 
-            res.render('volunteerPortal.ejs', { message: req.flash('feedMessage'),myShifts});
+    const upcoming = await Event.find({date: {$gte: today},signups: {$ne:req.user._id}}).sort({date:1}).populate('placeId')
+
+    const recommended = []
+
+    for (const e of upcoming){
+        if (!e.placeId) continue // no location
+        if (e.signups.length >= e.spots) continue //full
+        if (e.placeId.zip === req.user.zip){
+            recommended.push(e)
+        }
+    }
+
+            res.render('volunteerPortal.ejs', { message: req.flash('feedMessage'),myShifts,recommended:recommended.slice(0,3)});
         });
 
 
