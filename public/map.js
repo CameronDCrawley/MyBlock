@@ -26,6 +26,15 @@ zoom:12,
 mapTypeControl:false,
 streetViewControl:false,
 
+styles: [
+  {featureType: 'poi' , stylers: [{visibility: 'off'}]},
+{featureType: 'transit' , stylers: [{visibility: 'off'}]},
+{featureType: 'landscape' , stylers: [{color: '#E7EDF3'}]},
+{featureType: 'water' , stylers: [{color: '#C9DCEB'}]},
+{featureType: 'road' , elementType:'geometry',stylers: [{color:'#FFFFFF'}]},
+// {featureType: 'park' , stylers: [{color: '#D2E5D3'}]},
+]
+
 
   })
   mapRef = map
