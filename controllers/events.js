@@ -1,8 +1,17 @@
 const Event = require("../app/models/Event")
+const cloudinary = require("../middleware/cloudinary")
 
 module.exports = {
   createEvent: async (req,res)=> {
     try{
+          let image = "";
+          let cloudinaryId = "";
+          if(req.file){
+            const result = await cloudinaryId.uploader.upload(req.file.path);
+            image = result.secure_url;
+            cloudinaryId = result.public_id;
+
+          }
                 await Event.create({
                     title:req.body.event,
                     description:req.body.description,
@@ -13,6 +22,8 @@ module.exports = {
                     skills:(req.body.skills || '').split(',').map(s=> s.trim()).filter(Boolean),
                     placeId:req.body.placeId,
                     orgId:req.user._id,
+                    image:image,
+                    cloudinaryId:cloudinaryId,
                 })
             
             res.redirect(req.user.role === 'organization' ? '/organization' : '/volunteer')

@@ -18,7 +18,7 @@
   <% } %>
   
 <section class="card mx-w-xl space-y-4">
-<form action="/events" method="post">
+<form action="/events" method="post" enctype="multipart/form-data">
   <div>
     <label for="addName" class="label">Event Name:</label>
     <input class="input mt-1 w-full rounded-lg px-3 py-2 bg-white/80 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500" type="text"  id="eventName" name="event" placeholder="Org" required>
@@ -56,10 +56,14 @@
      <label for="addSkills" class="label">Skills:</label>
     <input class=" input" type="text"  id="skills" name="skills" placeholder="Skills needed" required>
 </div>
-
 <div>
      <label for="addDescription" class="label">Description:</label>
     <input class="input" type="text"  id="description" name="description" placeholder="Description" required>
+</div>
+
+<div>
+  <label for="label" for="eventImage"> Event photo (optional)</label>
+  <input type="file" class="input" id="eventImage" name="file" accept=".jpg.jpeg,.png">
 </div>
     <button type="submit" class="btn-org inline-block rounded-lg  bg-gray-600 px-4 p-2 font-semibold text-white hover:bg-blue700" > Submit Event</button>
       </form>

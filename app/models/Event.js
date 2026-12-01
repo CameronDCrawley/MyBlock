@@ -9,6 +9,10 @@ const eventSchema = new mongoose.Schema({
   endTime:String,
   spots:{type:Number,default:10},
   skills: [String],
+  image: {
+    type: String,
+    require: true,
+  },
   placeId: {type:mongoose.Schema.Types.ObjectId, ref:'Places', required:true},
   orgId: {type:mongoose.Schema.Types.ObjectId, ref:'User', required:true},
   signups: [{type:mongoose.Schema.Types.ObjectId, ref:'User'}]

@@ -115,7 +115,8 @@
           <p class="text-sm text-muted"> Events near you <%= user.zip ? 'in ' + user.zip : '' %></p>
         </div>
         <% if (!user.zip) { %>
-          <p class="text-muted"> Add your ZIP code , interests, and skills to see recommended events.</p>
+          <p class="text-muted"> Add your ZIP code , interests, and skills to see recommended events.
+          </p>
           <%} else if (recommended.length === 0) { %>
             <p class="text-muted"> No open events in <%= user.zip %> right now. <a href="/" class="font-semibold text-navy underline"> Browse all events</a></p>
        <% } %>
