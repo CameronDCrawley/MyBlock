@@ -115,7 +115,7 @@
           <p class="text-sm text-muted"> Events near you <%= user.zip ? 'in ' + user.zip : '' %></p>
         </div>
         <% if (!user.zip) { %>
-          <p class="text-muted"> Add your ZIP code to see events near you</p>
+          <p class="text-muted"> Add your ZIP code , interests, and skills to see recommended events.</p>
           <%} else if (recommended.length === 0) { %>
             <p class="text-muted"> No open events in <%= user.zip %> right now. <a href="/" class="font-semibold text-navy underline"> Browse all events</a></p>
        <% } %>
@@ -124,6 +124,12 @@
       <div class="flex flex-wrap items-center gap-4 border-t border-line pt-4">
         <div class="min-w-0 flex-1 space-y-1">
           <p class="font-bold"><%= e.title %></p>
+          <div class="flex flex-wrap gap-1">
+            <% e.reasons.forEach(r => { %>
+              <span class="tag"><%= r %></span>
+
+           <% }) %>
+          </div>
           <p class="text-sm text-muted">
             <%= e.date.toDateString() %> . <%= e.placeId.name %> . <%= e.spots - e.signups.length %> spots left
           </p>
