@@ -56,7 +56,7 @@
         <p class="text-sm text-gray-500">
           <%= e.date.toDateString() %><% if (e.startTime) { %> . <%= e.startTime %>-<%= e.endTime %><%} %>
         </p>
-        <img src="<%= e.image || 'default-event.jpg' %>" alt="<%= e.title %>" class="w-full h-40 object-cover rounded-xl">
+        <img src="<%= e.image || 'default-event.jpg' %>" alt="<%= e.title %>" class="w-full aspect-video h-40 object-cover rounded-xl">
         <h3 class="font-bold text-lg"><%=e.title %></h3>
         <p class="text-sm"> <%= e.placeId ? e.placeId.name : '' %> . <%= e.placeId ? e.placeId.address + ',' + e.placeId.zip : '' %></p>
         <p class="my-2"> <%= e.description %></p>
