@@ -13,6 +13,7 @@ const eventSchema = new mongoose.Schema({
     type: String,
     require: true,
   },
+  cloudinaryId:String,
   placeId: {type:mongoose.Schema.Types.ObjectId, ref:'Places', required:true},
   orgId: {type:mongoose.Schema.Types.ObjectId, ref:'User', required:true},
   signups: [{type:mongoose.Schema.Types.ObjectId, ref:'User'}]

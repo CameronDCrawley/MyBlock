@@ -7,7 +7,7 @@ module.exports = {
           let image = "";
           let cloudinaryId = "";
           if(req.file){
-            const result = await cloudinaryId.uploader.upload(req.file.path);
+            const result = await cloudinary.uploader.upload(req.file.path);
             image = result.secure_url;
             cloudinaryId = result.public_id;
 
