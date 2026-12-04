@@ -12,12 +12,13 @@
     <main class="max-w-6xl mx-auto px-6 py-10 space-y-8">
 
   <h1 class="text-2xl font-bold text-center my-6">Post an event</h1>
-
+<!-- error message if posting the event fails -->
   <% if (message && message.length > 0) { %>
     <div class="max-w-xl mx-auto mb-6 rounded-lg bg-red-50 border border-red-300 text-red-700 px-4 py-3 font-semibold"><%= message %></div>
   <% } %>
   
 <section class="card mx-w-xl space-y-4">
+  <!-- event posting an event failed -->
 <form action="/events" method="post" enctype="multipart/form-data">
   <div>
     <label for="addName" class="label">Event Name:</label>
@@ -26,6 +27,7 @@
 <div>
       <label for="placeId" class="label">Location:</label>
       <select name="placeId" id="placeId" required class=" input mt-1 w-full  rounded-lg px-3 py-2">
+        <!-- places in a dropdown -->
         <% places.forEach(p => { %>
         <option value="<%= p._id %>"><%= p.name %> (<%= p.address + ',' + p.zip  %>)</option>
         
@@ -72,10 +74,12 @@
 
       </div>
       <h2 class = "text-xl font-bold mt-8"> My Events</h2>
+      <!-- each event this posted with edit -->
       <% myEvents.forEach(e=> { %>
         <div class ="card border rounded p-3 my-2 flex justify-between items-center">
           <div>
             <strong><%= e.title %></strong> . <%= e.date.toDateString() %> <br>
+            <!-- edit form prefilled with the current values for the edit -->
             <span class="text-sm text-gray-600"> <%=e.placeId ? e.placeId.name + ',' + e.placeId.zip : '' %> . <%= e.signups.length %>/<%= e.spots %> signed up</span>
             
           </div>

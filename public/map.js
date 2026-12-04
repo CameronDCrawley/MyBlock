@@ -1,7 +1,8 @@
+// store event markers
 const eventMarkers = {}
 
 let mapRef
-
+//zoom to find the event
 function focusEvent(id){
   const mark = eventMarkers[id]
 
@@ -18,14 +19,14 @@ window.focusEvent = focusEvent
 
 
 
-
+// builds map centered on Queens
 async function getMap(){
   const map =new google.maps.Map(document.getElementById('map'),{
 center: { lat:40.7282, lng: -73.7949},//Queens location
 zoom:12,
 mapTypeControl:false,
 streetViewControl:false,
-
+//hides business and transit, better colors
 styles: [
   {featureType: 'poi' , stylers: [{visibility: 'off'}]},
 {featureType: 'transit' , stylers: [{visibility: 'off'}]},
@@ -41,11 +42,12 @@ styles: [
   const info = new google.maps.InfoWindow()
 
   try{
+    //get the places from my seed data
     const res = await fetch('/api/places')
     const places = await res.json()
-
-    const color = {food: 'orange' , library: 'blue' , shelter: 'pink', youth:'red', community:'black',culture:'yellow',garden: 'green',other: 'purple'}
-
+//marker color for each type
+    const color = {food: 'orange' , library: 'blue' , shelter: 'pink', youth:'teal', community:'black',culture:'yellow',garden: 'green',other: 'purple'}
+//adds the color dot
     places.forEach(p => {
       const marker = new google.maps.Marker( {
         position:{lat:p.lat, lng:p.lng},
@@ -79,6 +81,7 @@ styles: [
         map.fitBounds(bounds)
       }
     }
+    //upcoming events and add red marker
     const evPins = await fetch('/api/events')
     const events = await evPins.json()
     events.forEach(ev => {

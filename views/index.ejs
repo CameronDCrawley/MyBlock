@@ -10,6 +10,7 @@
 </head>
 <body class="bg-sky ">
     <img src="/hand2.jpg" alt="" class="watercolor">
+    <!-- highlights the discover -->
     <%- include('partials/nav', {active:'index'}) %>
     <main class="contain py-10 space-y-8">
       <div class="max-w-2xl space-y-3">
@@ -17,7 +18,7 @@
         <p class="page-sub">Find a way to help</p>
      
   </div>
-  
+  <!-- get request for the zip code -->
 <form action="/" method="get" class=" mx-auto my-4 flex gap-2 px-4">
   <input type="text" name="zip" value="<%= zip %>" placeholder="Enter ZIP"
   maxlength="5" title="5-digit Zip code" class="input">
@@ -28,8 +29,28 @@
     <%} %>
 
 </form>
-
+<!-- box for google maps -->
 <div id="map" style="height:480px; width:100%; background:#ddd;"></div>
+
+<div class="card space-y-2 text-sm">
+  <p class="font-bold">Map Legend</p>
+  <div class="flex flex-wrap gap-x-5 gap-y-2">
+  <span class="flex items-center gap-2">
+    <span class="inline-block h-3 w-3 rounded-full border-2" style="background:#e11d48;border-color: #facc15;" ></span>
+    <strong>Event</strong>
+  </span>
+
+   <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full" style="background-color: orange;"></span>Food</span>
+   <span class="flex items-center gap-2"> <span class="inline-block h-3 w-3 rounded-full" style="background-color: blue;"></span>Library</span>
+<span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full" style="background-color: pink;"></span>Shelter</span>
+    <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full" style="background-color: cyan;"></span>Youth</span>
+    <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full" style="background-color: black;"></span>Community</span>
+    <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full" style="background-color: yellow;"></span>Culture</span>
+    <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full" style="background-color: green;"></span>Garden</span>
+    <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full" style="background-color: purple;"></span>Other</span>
+    </span>
+  </div>
+</div>
 
 <section class="space-y-3">
   <h2 class="text-6xl font-bold"> 
@@ -37,6 +58,7 @@
     Upcoming Events <% if (zip) {%> in <%= zip %><% } %>
 
   </h2>
+  <!-- no events show a meesage still -->
   <% if (message && message.length > 0) { %>
   <div class="my-3 rounded-lg bg-green-50 border border-green-300 text-green-800 px-3 py-2"><%=message %></div>
   <% } %>
@@ -47,7 +69,7 @@
 
     </p>
     <%} %>
-
+<!-- loop through the events -->
     <% events.forEach( e => { %>
       <% const spotsLeft = e.spots - e.signups.length %>
       <% const signedUp = user && e.signups.some(id => id.equals(user._id)) %>
@@ -62,11 +84,11 @@
         <p class="my-2"> <%= e.description %></p>
         <p class="text-sm"><%= spotsLeft %> of <%= e.spots %> spots left</p>
         <div class="flex gap-3 mt-2">
-          
+          <!--zoom into the event  -->
         <button onclick="focusEvent('<%= e._id %>') " class="text-blue-600 underline"> Show on map
 
         </button>
-
+        <!-- only volunteers can see -->
         <% if (user && user.role ==='volunteer') { %>
           <% if (signedUp) { %>
             <span class="font-semibold text-green-700"> Your signed up ✅</span>

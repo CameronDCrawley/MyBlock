@@ -41,6 +41,7 @@ app.use(flash())
 app.use(passport.initialize())
 app.use(passport.session())
 app.set('view engine', 'ejs'); // set up ejs for templating
+// make the google maps key work in ejs
 app.locals.mapsKey = process.env.GOOGLE_MAPS_KEY;
 app.use((req,res,next)=>{
     res.locals.user=req.user

@@ -16,6 +16,7 @@ router.get("/api/places", apiController.getPlaces);
 router.get("/api/events", apiController.getEvents);
 router.get("/login", authController.getLogin);
 router.post("/login", authController.postLogin);
+router.post("/guest",authController.postGuest)
 router.get("/logout", authController.logout);
 router.get("/signup", authController.getSignup);
 router.post("/signup", authController.postSignup);

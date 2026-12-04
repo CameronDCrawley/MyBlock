@@ -1,12 +1,14 @@
 const Place = require('../app/models/Places')
 const Event = require('../app/models/Event')
 
+// turn skills and interests into an array
 const toList = s => (s || '').split(',').map(x => x.trim()).filter(Boolean)
 
 module.exports = {
+    // get every event a person is signed up for
   getVolunteer: async (req,res) => { const myShifts= await Event.find({signups:req.user._id}).sort({date:1}).populate('placeId')
       const today = new Date(); today.setHours(0,0,0,0)
-  
+  // any event coming up that im not signed up for 
       const upcoming = await Event.find({date: {$gte: today},signups: {$ne:req.user._id}}).sort({date:1}).populate('placeId').lean()
   
       const mySkills = (req.user.skills || []).map(s => s.toLowerCase())
@@ -24,7 +26,7 @@ module.exports = {
           const eventText = `${e.title} ${e.description || ''}`.toLowerCase()
 
           const reasons = []
-
+// add a reason for each match same zip , shared skill or interest
           if (e.placeId.zip === req.user.zip)reasons.push('Near You')
           if (eventSkills.some(s => mySkills.includes(s))) reasons.push('Matches your skills') 
           if (myInterests.some(i => eventText.includes(i) || eventSkills.includes(i))) reasons.push('Matches your interests') 

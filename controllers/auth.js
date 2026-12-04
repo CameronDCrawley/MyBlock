@@ -1,4 +1,5 @@
 const passport = require("passport");
+const User = require("../app/models/User")
 
 exports.getLogin = (req, res) => {
   if (req.user) {
@@ -73,3 +74,23 @@ exports.postSignup = (req, res, next) => {
   })(req, res, next);
 
 }
+
+exports.postGuest = async (req, res, next) => {
+  try {
+    const role = req.body.role === "organization" ? "organization" : "volunteer";
+    const guest = await User.create({
+      guest: true,
+      role: role,
+      name: role === "organization" ? "Guest Organization" : "Guest",
+    });
+
+    req.logIn(guest, (err) => {
+      if (err) {
+        return next(err);
+      }
+      res.redirect("/portal");
+    });
+  } catch (err) {
+    next(err);
+  }
+};
