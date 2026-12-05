@@ -54,13 +54,13 @@
 </button>
     </form>
 
-    <!-- <form action="/guest" method="post" class="mt-3">
+    <form action="/guest" method="post" class="mt-3">
         <input type="hidden" name="role" value="<%= role %>">
         <button type="submit" class="w-full rounded-lg border border-gray-300 py-3 font-semibold text-gray-700 hover:bg-gray-100">
             <%= role === "organization" ? "Continue as a guest organization" : "Continue as a guest volunteer" %>
 
         </button>
-    </form> -->
+    </form>
     <!-- error message for if login fails -->
        <% if (message.length > 0) { %>
             <div class="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-red-700"><%= message %></div>
