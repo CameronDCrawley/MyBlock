@@ -1,38 +1,80 @@
 ## My Block — Volunteer Matching Platform
 
-A community-driven application designed to bridge the gap between local non-profit organizations and volunteers. The platform features two dedicated portals: one for Organizations to create and manage volunteer events, and another for Volunteers to discover and get matched with nearby opportunities based on location, availability, and interests.
+A community-driven application designed to bridge the gap between local non-profit organizations and volunteers in Queens. The platform features two dedicated portals: one for Organizations to create and manage volunteer events at real community locations, and another for Volunteers to discover and get matched with nearby opportunities based on their ZIP code, skills, and interests.
 
 Live Application: https://myblock-la1v.onrender.com
 
 ## Features
 
+## Discover Feed & Map
+
+**Interactive Map:** See every community place and upcoming event in Queens on a Google Map, with color-coded markers and a legend for each type of place (food, library, shelter, youth, community, culture, garden).
+
+**ZIP Code Search:** Filter upcoming events by ZIP code, and the map zooms to the places in that area.
+
+**Show on Map:** Jump from any event card straight to its location on the map.
+
+**Real Community Locations:** Places are imported from NYC Open Data, so every event is tied to a real address.
+
 ## Organization Portal
 
-**Event Management:** Create, edit, and publish volunteer events with customizable date, time, location, and required skill sets.
+**Event Management:** Create, edit, and delete volunteer events with a date, start and end time, location, number of volunteers needed, required skills, and an optional photo.
 
-**Volunteer Rostering:** View signed-up volunteers for each event, track attendance, and manage capacity limits.
+**Event Photos:** Upload an image for each event (stored on Cloudinary), with a default image when none is added.
 
-**Organization Profile:** Showcase mission statements, contact details, and past impact.
+**Volunteer Roster:** See how many volunteers have signed up for each event and who they are.
 
-**Analytics & Dashboard:** Track total volunteer hours generated and event engagement stats.
+**Secure Ownership:** Organizations can only edit or delete their own events.
 
 ## Volunteer Portal
 
-**Smart Location Matching:** Find volunteer opportunities locally using geolocation matching and radius filters.
+**Personalized Recommendations:** Get event suggestions that match your ZIP code, skills, interests, and job title, with tags showing why each event was recommended.
 
-**Personalized Recommendations:** Get event suggestions aligned with personal interests, skills, and availability.
+**One-Click Sign Up:** Sign up for events or cancel with one click. Events can't be overbooked, and you can't sign up twice.
 
-**One-Click Sign Up:** Easily RSVP to events and add shifts directly to personal calendars.
+**My Shifts:** See all of your upcoming shifts in one place.
 
-**Volunteer History:** Track completed volunteer hours, upcoming commitments, and badge achievements.
+**Volunteer Profile:** Add your name, job title, ZIP code, skills, interests, and a short description.
+
+## Accounts & Guest Mode
+
+**One Login, Two Roles:** A single login page with a Volunteer / Organization switch.
+
+**Secure Passwords:** Passwords are hashed with bcrypt before they're stored.
+
+**Guest Mode:** Try the app as a guest volunteer or guest organization. Guests can see everything, but can't make changes.
 
 ## Tech Stack
 
-Frontend: EJS (Embedded JavaScript Templates), Tailwind CSS, Custom CSS, JavaScript (ES6+)
+Frontend: EJS (Embedded JavaScript Templates), Tailwind CSS, JavaScript (ES6+), Google Maps JavaScript API
 
-Backend: Node.js, Express.js
+Backend: Node.js, Express.js, Passport.js (local authentication), Multer
+
+Database: MongoDB with Mongoose
+
+Image Storage: Cloudinary
+
+Data: NYC Open Data
+
+Architecture: MVC (Models, Views, Controllers, Routes, Middleware)
 
 Hosting: Render (https://myblock-la1v.onrender.com)
+
+## Project Structure
+
+`app/models/` — Database schemas (User, Event, Places)
+
+`views/` — EJS pages, with shared `partials/` for the head and nav
+
+`controllers/` — The logic for each route (auth, home, portal, events, api)
+
+`routes/` — Which URL runs which controller
+
+`middleware/` — Login and role checks, guest blocking, and image uploads
+
+`config/` — Passport setup and environment variables
+
+`public/` — Images, map script, and styles
 
 ## Getting Started
 
@@ -40,44 +82,41 @@ Prerequisites
 
 Ensure you have the following installed on your local machine:
 
-Node.js (v16.0 or higher)
+Node.js (v20.0 or higher)
 
 npm (Node Package Manager)
+
+A MongoDB database (for example, MongoDB Atlas)
+
+A Google Maps API key and a Cloudinary account
 
 Installation & Local Setup
 
 Clone the repository:
 
-` git clone https://github.com/your-username/my-block.git`
+`git clone https://github.com/CameronDCrawley/MyBlock.git`
 
-`cd my-block`
-
-
+`cd MyBlock`
 
 ## Install dependencies:
 
 `npm install`
 
-
-
 Set up Environment Variables:
-Create a .env file in the root directory and add your required configuration variables:
+Create a .env file inside the config folder (config/.env) and add your configuration variables:
 
-`PORT=3000`
+`MONGODB_URI=your_mongodb_connection_string`
 
-`SESSION_SECRET=your_secret_key`
-# Add your database URI or geolocation API keys here
+`GOOGLE_MAPS_KEY=your_google_maps_api_key`
 
-Build Tailwind CSS (if applicable):
+`CLOUD_NAME=your_cloudinary_cloud_name`
 
-`npm run build:css`
+`API_KEY=your_cloudinary_api_key`
 
-
+`API_SECRET=your_cloudinary_api_secret`
 
 ## Start the Application:
 
 `npm start`
 
-
-
-The app should now be running at http://localhost:3000.
+The app should now be running at http://localhost:8080.
