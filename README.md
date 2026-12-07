@@ -120,3 +120,6 @@ Create a .env file inside the config folder (config/.env) and add your configura
 `npm start`
 
 The app should now be running at http://localhost:8080.
+
+
+<img width="1799" height="1285" alt="image" src="https://github.com/user-attachments/assets/66a5c4d5-4bba-4229-ae13-07904169605a" />
