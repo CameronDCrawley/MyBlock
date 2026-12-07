@@ -9,7 +9,7 @@
 <body class="bg-sky page">
     <img src="/hand2.jpg" alt="" class="watercolor">
     <%- include('partials/nav', {active:'portal'}) %>
-    <main class="max-w-2xl mx-auto px-6 py-10 space-y-8">
+    <main class="max-w-6xl mx-auto px-6 py-10 space-y-8">
       <!-- greet and shift count. if no name neighbor is put instead -->
       <h1 class="page-title"> Hi, <%= user.name|| 'neighbor' %></h1>
       <p class="page-sub"> You have <%= myShifts.length %> shift<%= myShifts.length === 1 ? '' : 's' %> coming up.</p>
@@ -50,7 +50,6 @@
 
         <%} %>
     </div>
-  </section>
  
  
   <!-- <div class="text-2xl font-bold text-center"> -->
@@ -76,11 +75,118 @@
     <input class="input" type="text" id="addDescription" name="description"  placeholder="Tell me about yourself" required>
     <button type="submit" class="btn w-full"> Submit</button>
       </form>
-      </div>
-  <section class="card lg:col-span-2 space-y-4 self-start">
+     <% const toKey = (y,m,d) => y + '-' + String (m + 1).padStart(2,'0') + '-' + String(d).padStart(2, "0") %>
+    <% const now = new Date() %>
+    <% const todayKey= toKey(now.getFullYear(), now.getMonth(),now.getDate()) %>
+    <% const blanks = (new Date(year, month,1).getDay()+ 6) % 7 %>
+    <% const daysInMonth = new Date(year,month + 1, 0).getDate() %>
+    <% const prev = new Date(year,month - 1,1) %>
+    <% const next = new Date(year,month +1,1) %>
         <h2 class="text-xl font-bold mb-3"> My Shifts</h2>
+        <% if (myShifts.length === 0){ %>
+          <p class="text-muted">No signups currently. <a href="/" class="text-blue-600 underline">Browse Events </a> </p>
+
+       <% } %>
+       <div class="grid gap-6 lg:grid-cols-3 items-start">
+        <div class="bg-white shadow-lg rounded-xl px-6 pt-5 pb-6 lg:col-span-2">
+        <div class = "flex items-center justify-between">
+          <a href="/volunteer?month=<%= toKey(prev.getFullYear(),prev.getMonth(),1).slice(0,7) %>" aria-label="Previous month" class="flex items-center justify-center p-2 rounded-xl hover:bg-gray-50">
+            <svg class="w-6 h-6 text-gray-900 stroke-current" fill="none" aria-hidden="true"><path d="M13.25 8.75L9.75 12l3.5 3.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="text-sm font-semibold">
+            <%= new Date(year, month,1).toLocaleDateString('en-US', {month:'long', year:'numeric'}) %>
+          </div>
+          <a href="/volunteer?month=<%= toKey(next.getFullYear(),next.getMonth(),1).slice(0,7) %>"   aria-label="Next month" class="flex items-center justify-center p-2 rounded-xl hover:bg-gray-50">
+          <svg class="w-6 h-6 text-gray-900 stroke-current" fill="none" aria-hidden="true"><path d="M10.75 8.75l3.5 3.25-3.5 3.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          </a>
+          </div>
+          <!-- Weekday headers -->
+           <div class="grid grid-cols-7 text-xs text-center font-semibold">
+            <% ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(day => { %>
+              <span class="flex items-center justify-center h-10"><%= day %></span>
+              <% }) %>
+           </div>
+
+           <div class="grid grid-cols-7">
+            <!-- empty boxes so it lands under the right weekday -->
+             <% for (let i = 0; i< blanks; i++){ %>
+              <div class="min-h-24 border border-gray-100 bg-gray-50"></div>
+
+             <%} %>
+
+             <!-- one box per day with a chip for each event -->
+              <% for (let d= 1; d <= daysInMonth; d++) {%>
+                <% const key = toKey(year, month, d) %>
+                <% const dayShifts = myShifts.filter(e => e.date.toISOString().slice(0,10) === key) %>
+                <% const dayRecs = recommended.filter(e => e.date.toISOString().slice(0,10) === key) %>
+
+                <div class="min-h-24 border border-gray-100 p-1 space-y-1 <%= key < todayKey ? 'bg-gray-50' : '' %>">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold <%= key === todayKey ? 'bg-blue-600 text-white' : key < todayKey ? 'text-gray-400' : '' %>"><%= d %></span>
+
+                  <% dayShifts.forEach(e => { %>
+                    <button type="button" onclick="showEvent('<%= e._id %>')" title="<%= e.title %>"
+                      class="block w-full truncate rounded px-1.5 py-0.5 text-left text-[11px] font-semibold text-white bg-green-700">
+                    <%=e.title %>
+                  </button>
+                  <% }) %>
+
+                  <% dayRecs.forEach(e => { %>
+                   <button type="button"onclick="showEvent('<%= e._id %>')" title="<%= e.title %>"
+                      class="block w-full truncate rounded px-1.5 py-0.5 text-left text-[11px] font-semibold text-white bg-navy">
+                       <%= e.title %>
+                    </button>
+                 <% }) %>
+                </div>
+                 <% } %>
+                </div>
+
+              <!-- what the chip colors mean -->
+               <div class="flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs text-muted">
+                <span class="flex items-center gap-1"><span class="inline-block h-3 w-3 rounded bg-green-700"></span>My shift</span>
+               <span class="flex items-center gap-1"><span class="inline-block h-3 w-3 rounded bg-navy"></span>Recommended for you</span>
+               </div>
+              </div>
+              <!-- Details: my events, hidden until chip is clicked -->
+
+              <aside class="space-y-3">
+                <p id="pickEvent" class="card text-muted"> Click an event on the calendar to see details.</p>
+                <% myShifts.forEach(e=> { %>
+          <div id="event-<%= e._id %>" class="event-card hidden card space-y-3">
+            <div>
+            <strong><%= e.title %></strong> . <%= e.date.toDateString() %> <br> 
+            <span class="text-sm text-gray-600"> <%=e.placeId ? e.placeId.name + ',' + e.placeId.zip : '' %> . <%= e.signups.length %>/<%= e.spots %> You're signed up</span>
+            <form action="/events/<%= e._id%>/cancel" method="post" >
+              <button class="text-red-600 hover:underline">Cancel</button>
+            </form>
+            
+          </div>
+        </div>
+          <% }) %>
+          <%# Recommended: with reasons and sign up %>
+          <% recommended.forEach(e => { %>
+      <div id="event-<%= e._id %>" class="event-card hidden card space-y-3">
+          <p class="font-bold"><%= e.title %></p>
+          <div class="flex flex-wrap gap-1">
+            <!-- why an event was recommended -->
+            <% e.reasons.forEach(r => { %>
+              <span class="tag"><%= r %></span>
+
+           <% }) %>
+          </div>
+          <p class="text-sm text-muted">
+            <%= e.date.toDateString() %> . <%= e.placeId.name %> . <%= e.spots - e.signups.length %> spots left
+          </p>
+          <form action="/events/<%= e._id %>/signup" method="post">
+            <button class="btn"> Sign up</button>
+          </form>
+        </div>
+            <% }) %>
+             </aside>
+               </div>
+
 <!-- every event the person has signed up for -->
-          <% if (myShifts.length === 0) { %>
+          <!-- <% if (myShifts.length === 0) { %>
             <p class="text-muted"> No signups currently <a href="/" class="text-blue-600 underline"> Browse Events</a>
             </p>
             <% } %>
@@ -88,9 +194,9 @@
             <% myShifts.forEach(e => { %>
               <div class="flex flex-wrap items-center gap-4 border-t border-line pt-4">
                 <div class="flex h-16 w-14 flex-col items-center justify-center rounded-xl bg-navy text-white">
-                  <span class="text-xs font-bold tracking-wide text-blue-100">
+                  <span class="text-xs font-bold tracking-wide text-blue-100"> -->
                     <!-- month abbreviation -->
-                    <%= e.date.toLocaleString('en-US',{month:'short',timeZone:'UTC'}).toUpperCase() %>
+                    <!-- <%= e.date.toLocaleString('en-US',{month:'short',timeZone:'UTC'}).toUpperCase() %>
                   </span>
                   <span class="text-2xl font-bold leading-none">
                     <%= e.date.getUTCDate() %>
@@ -104,13 +210,13 @@
                 <form action="/events/<%= e._id %>/cancel" method="post">
                   <button class="text-red-600 hover:underline"> Cancel</button>
                 </form>
-              </div>
+              </div> -->
               
               
-             <%} ) %>
+             <!-- <%} ) %> -->
 
              
-      </section>
+      <!-- </section>
       <section class="card space-y-4">
         <div>
           <h2 class="text-xl font-bold"> Recommended events for you</h2>
@@ -127,9 +233,9 @@
       <div class="flex flex-wrap items-center gap-4 border-t border-line pt-4">
         <div class="min-w-0 flex-1 space-y-1">
           <p class="font-bold"><%= e.title %></p>
-          <div class="flex flex-wrap gap-1">
+          <div class="flex flex-wrap gap-1"> -->
             <!-- why an event was recommended -->
-            <% e.reasons.forEach(r => { %>
+            <!-- <% e.reasons.forEach(r => { %>
               <span class="tag"><%= r %></span>
 
            <% }) %>
@@ -145,7 +251,14 @@
       
       
       <%}) %>
-      </section>
-    </main>
+      </section> -->
+    </main> 
+    <script>
+        function showEvent(id){
+          document.querySelectorAll('.event-card').forEach(card => card.classList.add('hidden'))
+          document.getElementById('pickEvent').classList.add('hidden')
+          document.getElementById('event-' + id).classList.remove('hidden')
+        }
+      </script>
 </body>
 </html>

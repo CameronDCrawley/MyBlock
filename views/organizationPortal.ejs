@@ -72,15 +72,106 @@
 </section>  
 
 
-      </div>
-      <h2 class = "text-xl font-bold mt-8"> My Events</h2>
+      <% const toKey = (y,m,d) => y + '-' + String (m + 1).padStart(2,'0') + '-' + String(d).padStart(2, "0") %>
+    <% const now = new Date() %>
+    <% const todayKey= toKey(now.getFullYear(), now.getMonth(),now.getDate()) %>
+    <% const blanks = (new Date(year, month,1).getDay()+ 6) % 7 %>
+    <% const daysInMonth = new Date(year,month + 1, 0).getDate() %>
+    <% const prev = new Date(year,month - 1,1) %>
+    <% const next = new Date(year,month +1,1) %>
+    <h2 class="text-xl font-bold mt-8">My Events</h2>
+    <div class="grid gap-6 lg:grid-cols-3 items-start">
+      <!-- Calendar -->
+       <div class="bg-white shadow-lg rounded-xl px-6 pt-5 pb-6 lg:col-span-2">
+        <div class = "flex items-center justify-between">
+          <a href="/organization?month=<%= toKey(prev.getFullYear(),prev.getMonth(),1).slice(0,7) %>" aria-label="Previous month" class="flex items-center justify-center p-2 rounded-xl hover:bg-gray-50">
+            <svg class="w-6 h-6 text-gray-900 stroke-current" fill="none" aria-hidden="true"><path d="M13.25 8.75L9.75 12l3.5 3.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="text-sm font-semibold">
+            <%= new Date(year, month,1).toLocaleDateString('en-US', {month:'long', year:'numeric'}) %>
+          </div>
+          <a href="/organization?month=<%= toKey(next.getFullYear(),next.getMonth(),1).slice(0,7) %>"   aria-label="Next month" class="flex items-center justify-center p-2 rounded-xl hover:bg-gray-50">
+          <svg class="w-6 h-6 text-gray-900 stroke-current" fill="none" aria-hidden="true"><path d="M10.75 8.75l3.5 3.25-3.5 3.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          </a>
+          </div>
+          <!-- Weekday headers -->
+           <div class="grid grid-cols-7 text-xs text-center font-semibold">
+            <% ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(day => { %>
+              <span class="flex items-center justify-center h-10"><%= day %></span>
+              <% }) %>
+           </div>
+
+           <div class="grid grid-cols-7">
+            <!-- empty boxes so it lands under the right weekday -->
+             <% for (let i = 0; i< blanks; i++){ %>
+              <div class="min-h-24 border border-gray-100 bg-gray-50"></div>
+
+             <%} %>
+
+             <!-- one box per day with a chip for each event -->
+              <% for (let d= 1; d <= daysInMonth; d++) {%>
+                <% const key = toKey(year, month, d) %>
+                <% const dayEvents = myEvents.filter(e => e.date.toISOString().slice(0,10) === key) %>
+
+                <div class="min-h-24 border border-gray-100 p-1 space-y-1 <%= key < todayKey ? 'bg-gray-50' : '' %>">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold <%= key === todayKey ? 'bg-rust text-white' : key < todayKey ? 'text-gray-400' : '' %>"><%= d %></span>
+
+                  <% dayEvents.forEach(e => { %>
+                  <%# How full is it? Full=green, under 25% = rust (needs help), otherwise navy %>
+                  <% const filled = e.signups.length / e.spots %>
+                    <button type="button" onclick="showEvent('<%= e._id %>')" title="<%= e.title %>"
+                      class="block w-full truncate rounded px-1.5 py-0.5 text-left text-[11px] font-semibold text-white <%= filled >= 1 ? 'bg-green-700': filled < 0.25 ? 'bg-rust' : 'bg-navy' %>">
+                    <%=e.title %>
+                  </button>
+                  <% }) %>
+                </div>
+                 <% } %>
+                </div>
+
+              <!-- what the chip colors mean -->
+               <div class="flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs text-muted">
+                <span class="flex items-center gap-1"><span class="inline-block h-3 w-3 rounded bg-green-700"></span>Full</span>
+               <span class="flex items-center gap-1"><span class="inline-block h-3 w-3 rounded bg-navy"></span>Filling up</span>
+              <span class="flex items-center gap-1"><span class="inline-block h-3 w-3 rounded bg-rust"></span>Needs volunteers</span>
+               </div>
+              </div>
+              <!-- Details: my events, hidden until chip is clicked -->
+
+              <aside class="space-y-3">
+                <p id="pickEvent" class="card text-muted"> Click an event on the calendar to see who's coming and make edits.</p>
+                <% myEvents.forEach(e=> { %>
+          <div id="event-<%= e._id %>" class="event-card hidden card space-y-3">
+            <div>
+            <strong><%= e.title %></strong> . <%= e.date.toDateString() %> <br> 
+            <span class="text-sm text-gray-600"> <%=e.placeId ? e.placeId.name + ',' + e.placeId.zip : '' %> . <%= e.signups.length %>/<%= e.spots %> signed up</span>
+            
+          </div>
+          <p class="text-sm">Volunteers: <%= e.signups.length ? e.signups.map(v => v.name || 'Volunteer').join(','):'No one yet' %> </p>
+          <form action="/events/<%=e._id %>/edit" method="post" class="flex flex-wrap gap-2 mt-2">
+            <input type="date" name="eventDate" value="<%= e.date.toISOString().slice(0,10)%>" class="border rounded px-2">
+            <input type="text" name="startTime" value="<%= e.startTime || '' %>" class="border rounded px-2 w-24">
+             <input type="text" name="endTime" value="<%= e.endTime %>" class="border rounded px-2 w-24">
+              <input type="number" name="volunteersNeeded" value="<%= e.spots || '' %>" class="border rounded px-2 w-24">
+              <button class="text-blue-600 hover:underline">Save edits</button>
+
+          </form>
+          <form action = "/events/<%=e._id %>/delete" method="POST">
+            <button class ="text-red-600"> Delete </button>
+          </form>
+        </div>
+        <%}) %>
+              </aside>
+            </div>
+       
+      <!-- <h2 class = "text-xl font-bold mt-8"> My Events</h2> -->
       <!-- each event this posted with edit -->
-      <% myEvents.forEach(e=> { %>
+      <!-- <% myEvents.forEach(e=> { %>
         <div class ="card border rounded p-3 my-2 flex justify-between items-center">
           <div>
-            <strong><%= e.title %></strong> . <%= e.date.toDateString() %> <br>
+            <strong><%= e.title %></strong> . <%= e.date.toDateString() %> <br> -->
             <!-- edit form prefilled with the current values for the edit -->
-            <span class="text-sm text-gray-600"> <%=e.placeId ? e.placeId.name + ',' + e.placeId.zip : '' %> . <%= e.signups.length %>/<%= e.spots %> signed up</span>
+            <!-- <span class="text-sm text-gray-600"> <%=e.placeId ? e.placeId.name + ',' + e.placeId.zip : '' %> . <%= e.signups.length %>/<%= e.spots %> signed up</span>
             
           </div>
           <form action="/events/<%=e._id %>/edit" method="post" class="flex gap-2 mt-2">
@@ -95,7 +186,14 @@
             <button class ="text-red-600"> Delete </button>
           </form>
         </div>
-    <%  }) %>
+    <%  }) %> -->
      </main>
+      <script>
+        function showEvent(id){
+          document.querySelectorAll('.event-card').forEach(card => card.classList.add('hidden'))
+          document.getElementById('pickEvent').classList.add('hidden')
+          document.getElementById('event-' + id).classList.remove('hidden')
+        }
+      </script>
 </body>
 </html>

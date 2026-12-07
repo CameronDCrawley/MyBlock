@@ -7,6 +7,9 @@ const toList = s => (s || '').split(',').map(x => x.trim()).filter(Boolean)
 module.exports = {
     // get every event a person is signed up for
   getVolunteer: async (req,res) => { const myShifts= await Event.find({signups:req.user._id}).sort({date:1}).populate('placeId')
+  const now = new Date()
+            const year = req.query.month ? Number(req.query.month.slice(0,4)): now.getFullYear()
+            const month = req.query.month ? Number(req.query.month.slice(5,7)) - 1 : now.getMonth()
       const today = new Date(); today.setHours(0,0,0,0)
   // any event coming up that im not signed up for 
       const upcoming = await Event.find({date: {$gte: today},signups: {$ne:req.user._id}}).sort({date:1}).populate('placeId').lean()
@@ -39,7 +42,7 @@ module.exports = {
       }
       recommended.sort((a,b)=> b.reasons.length - a.reasons.length)
   
-              res.render('volunteerPortal.ejs', { message: req.flash('feedMessage'),myShifts,recommended:recommended.slice(0,3)});
+              res.render('volunteerPortal.ejs', { message: req.flash('feedMessage'),myShifts,recommended:recommended.slice(0,3),year, month});
           },
 
           saveVolunteerInfo:async(req,res) => {
@@ -56,12 +59,16 @@ module.exports = {
           },
 
           getOrganization: async (req,res)=> {
+            const now = new Date()
+            const year = req.query.month ? Number(req.query.month.slice(0,4)): now.getFullYear()
+            const month = req.query.month ? Number(req.query.month.slice(5,7)) - 1 : now.getMonth()
+
             let places = 
                 await Place.find({ownerId:req.user._id}).sort({name:1})
                 if(places.length === 0) places = await Place.find().sort({name:1})
              const myEvents = 
             await Event.find({orgId:req.user._id}).sort({date:1}).populate('placeId').populate('signups','name')
-                res.render('organizationPortal.ejs',{places,myEvents, message:req.flash('eventMessage')})
+                res.render('organizationPortal.ejs',{places,myEvents,year,month, message:req.flash('eventMessage')})
           }
 
         }
