@@ -5,12 +5,14 @@ A community-driven application designed to bridge the gap between local non-prof
 Live Application: https://myblock-la1v.onrender.com
 
 ## Features
-
+**Calendar Design:** The calendar layout on the Discover feed and both portals is adapted from the "Tailwind Calendar" date range picker template found on FreeFrontend (https://freefrontend.com/tailwind-calendars/), originally shared on CodePen (https://codepen.io/anon/pen/vYepWwq). I kept its Tailwind styling (month header with arrows, weekday row, day grid, and highlighted dates) and rebuilt it with EJS so it shows real events from MyBlock's database, with clickable event chips, month navigation, and sign-up, cancel, and edit actions.
 ## Discover Feed & Map
 
 **Interactive Map:** See every community place and upcoming event in Queens on a Google Map, with color-coded markers and a legend for each type of place (food, library, shelter, youth, community, culture, garden).
 
 **ZIP Code Search:** Filter upcoming events by ZIP code, and the map zooms to the places in that area.
+
+
 
 **Show on Map:** Jump from any event card straight to its location on the map.
 
