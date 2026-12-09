@@ -7,7 +7,7 @@ const apiController = require("../controllers/api");
 const { ensureAuth, requireRole } = require("../middleware/auth");
 
 //Main Routes - simplified for now
-router.get("/", ensureAuth,homeController.getIndex);
+router.get("/",homeController.getIndex);
 router.get("/portal", ensureAuth, homeController.getPortal);
 router.get("/volunteer", ensureAuth, requireRole("volunteer"),portalController.getVolunteer);
 router.post("/volunteerInfo",ensureAuth, requireRole("volunteer") , portalController.saveVolunteerInfo);

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <%- include('partials/head') %>
+  <title>MyBlock Landing</title>
+</head>
+<body>
+  <div class="fixed inset-0 -z-10">
+    <img src="/landing.jpg" alt="" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E2D]/90 via-[#0F1E2D]/70 to-[#0F1E2D]/40"></div>
+  </div>
+
+  <nav class="contain flex items-center justify-between py-6">
+    <a href="/" class="text-2xl font-bold text-white">MyBlock</a>
+    <div class="flex items-center gap-2 sm:gap-4">
+      <a href="#how" class="hidden sm:inline px-3 py-2 font-semibold text-white/90 hover:text-white">How it works</a>
+      <a href="/login" class="px-3 py-2 font-semibold text-white hover:underline">Log in</a>
+    </div>
+  </nav>
+
+  <header class="contain pt-16 pb-24 md:pt-24 md:pb-32">
+    <div class="max-w-2xl space-y-6 text-white">
+      <p class="text-sm font-bold tracking-widest text-[#F3c9A8]">Volunteering In Your Neighborhood</p>
+      <h1 class="text-5xl md:text-7xl font-bold leading-tight">Find your block. <br> Lend a hand.</h1>
+      <p class="text-lg md:text-xl text-[#E3ECF4]">
+        MyBlock connects neighbors with local organizations that need help, from food pantries to community gardens, matched to your ZIP code, skills and interests.
+      </p>
+      <!-- <div class="flex flex-wrap gap-3 pt-2">
+        <a href="/signup" class="rounded-xl bg-rust px-6 py-3 font-bold text-white shadow-lg hover:opacity-90 transition">Get started</a>
+      </div> -->
+      <!-- <form action="/guest" method="post">
+        <input type="hidden" name="role" value="volunteer">
+        <button class="rounded-xl border border-white/70 bg-white/10 px-6 py-3 font-semibold text-white backdrop-blur hover:bg-white/20 transition">Look around as a guest</button>
+      </form>
+    </div>
+    </div> -->
+  </header>
+  <main class="space-y-16 pb-20">
+    <section id="how" class="contain space-y-8 scroll-mt-8">
+      <div class="text-center space-y-2 text-white">
+        <h2 class="text-3xl md:text-4xl font-bold"> How MyBlock works</h2>
+        <p class="text-lg text-[#E3ECF4]">Two kinds of accounts, one neighborhood.</p>
+
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-3xl bg-white p-8 shadow-xl space-y-4 transition hover:-translate-y-1">
+          <p class="text-sm font-bold tracking-widest text-navy">FOR VOLUNTEERS</p>
+          <h3 class="text-2xl font-bold">Find a shift near you</h3>
+          <a href="/signup" class="btn">Sign up to volunteer</a>
+        </div>
+
+        <div class="rounded-3xl bg-white p-8 shadow-xl space-y-4 transition hover:-translate-y-1">
+          <p class="text-sm font-bold tracking-widest text-rust">FOR ORGANIZATIONS</p>
+          <h3 class="text-2xl font-bold">Find the help you need </h3>
+           <a href="/signup" class="btn-org">Sign up your organization</a>
+        </div>
+      </div>
+    </section>
+<section class="contain">
+        <div class="rounded-3xl border border-white/20 bg-white/10 p-8 md:p-10 backdrop-blur-md text-white space-y-8">
+          <h2 class="text-3xl font-bold text-center">370 real places across Queens</h2>
+       
+          <div class="grid gap-4 grid-cols-2 md:grid-cols-4 text-center">
+            <div class="rounded-2xl bg-white/10 p-5"><p class="text-4xl font-bold">127</p><p class="text-[#E3ECF4]">Food pantries and soup kitchens</p></div>
+             <div class="rounded-2xl bg-white/10 p-5"><p class="text-4xl font-bold">66</p><p class="text-[#E3ECF4]">Public libraries</p></div>
+              <div class="rounded-2xl bg-white/10 p-5"><p class="text-4xl font-bold">66</p><p class="text-[#E3ECF4]">Senior centers</p></div>
+               <div class="rounded-2xl bg-white/10 p-5"><p class="text-4xl font-bold">38</p><p class="text-[#E3ECF4]">Community gardens</p></div>
+          </div>
+        </div>
+      </div>
+ </div>
+      </section>
+      
+
+    </section>
+  </main>
+  <footer class="border-t border-white/15">
+    <div class="contain py-6 text-sm text-[#C9D6E3] flex flex-wrap justify-between gap-2">
+      <p>MyBlock: find your block , lend a hand.</p>
+    </div>
+
+  </footer>
+</body>
+</html>

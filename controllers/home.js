@@ -2,6 +2,9 @@ const Event = require("../app/models/Event")
 
 module.exports = {
   getIndex: async(req, res) => {
+    if(!req.user){
+      return res.render("landing.ejs")
+    }
     // read the zip
      const zip = (req.query.zip || '').trim()
      // which month to show on calendar
